@@ -1558,6 +1558,8 @@
         fbAuth = firebase.auth();
         fbDb = firebase.firestore();
         isFirebaseReady = true;
+        fbDb = firebase.firestore();
+        fbDb.settings({ experimentalForceLongPolling: true });
 
         fbAuth.onAuthStateChanged(async (user) => {
           currentUser = user;
