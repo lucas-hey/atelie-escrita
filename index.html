@@ -206,6 +206,38 @@
           <span>2. Mesa de Escrita & Raio-X</span>
         </button>
 
+        <button onclick="navigate('exercicios')" data-nav="exercicios" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-r-lg text-sm text-left text-muted">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span>3. Banco de Exercícios</span>
+          </span>
+          <span class="font-mono-tech text-[10px] opacity-75">24</span>
+        </button>
+
+        <button onclick="navigate('academia')" data-nav="academia" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-r-lg text-sm text-left text-muted">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+            <span>4. Academia & Drills</span>
+          </span>
+          <span class="font-mono-tech text-[10px] opacity-75">15</span>
+        </button>
+
+        <button onclick="navigate('antologia')" data-nav="antologia" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-r-lg text-sm text-left text-muted">
+          <span class="flex items-center gap-3">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg>
+            <span>5. Antologia & Cirurgia</span>
+          </span>
+          <span class="font-mono-tech text-[10px] opacity-75">40</span>
+        </button>
+
+        <button onclick="navigate('ferramentas')" data-nav="ferramentas" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-r-lg text-sm text-left text-muted">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+          <span>6. Desbloqueio & Caderno</span>
+        </button>
+      </nav>
+    </div>
+
+    <div>
     <!-- Card de Conta & Sincronização na Nuvem (Firebase) -->
     <div id="cloud-auth-card" class="p-4 mx-3 mt-3 rounded-xl bg-card border border-editorial shadow-editorial space-y-3">
       <!-- Estado: Deslogado -->
@@ -260,6 +292,7 @@
           <div class="text-[10px] text-muted mt-0.5">Drills</div>
         </div>
       </div>
+    </div>
     </div>
   </aside>
 
@@ -662,12 +695,12 @@
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyBkqYqXKgAnuCgpcb-LYTqS2QiRYx6E76g",
       authDomain: "atelie-escrita.firebaseapp.com",
-	  databaseURL: "https://atelie-escrita-default-rtdb.firebaseio.com",
+      databaseURL: "https://atelie-escrita-default-rtdb.firebaseio.com",
       projectId: "atelie-escrita",
       storageBucket: "atelie-escrita.firebasestorage.app",
       messagingSenderId: "349147570703",
-      appId: "1:349147570703:web:d59d815d97eb380bcdb97a"
-	  measurementId: "G-9B97VGC9SQ"
+      appId: "1:349147570703:web:d59d815d97eb380bcdb97a",
+      measurementId: "G-9B97VGC9SQ"
     };
 
     /* ===================================================================
@@ -1541,7 +1574,7 @@
     }
 
     function getCloudDocRef(uid) {
-      return fbDb.collection("usuarios").doc(uid).collection("atelie").doc("estado");
+      return fbDb.collection("usuarios").doc(uid);
     }
 
     function setSyncStatus(text, type = "ok") {
@@ -1650,7 +1683,7 @@
       if (!fbDb || !user) return;
       setSyncStatus("Salvando...", "saving");
       try {
-        await getCloudDocRef(user.uid).set(state, { merge: true });
+        await getCloudDocRef(user.uid).set(state);
         setSyncStatus("Sincronizado na nuvem", "ok");
       } catch (err) {
         console.error("Erro ao salvar no Firestore:", err);
@@ -1682,6 +1715,8 @@
       renderExercises();
       renderNotebook();
       renderGenFavorites();
+      const drillsPanel = document.getElementById("academia-drills");
+      if (drillsPanel && !drillsPanel.classList.contains("hidden")) renderDrill();
       runXRay();
     }
 
@@ -2641,11 +2676,7 @@
           const parsed = JSON.parse(e.target.result);
           state = { ...state, ...parsed };
           saveState();
-          applyTheme(state.theme);
-          renderAulasUI();
-          renderExercises();
-          renderNotebook();
-          renderGenFavorites();
+          refreshAllViews();
           showToast("Backup importado com sucesso!");
         } catch (err) {
           showToast("Arquivo JSON inválido.");
